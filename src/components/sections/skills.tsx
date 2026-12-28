@@ -7,7 +7,7 @@ import type { Skill } from "@/lib/site-data";
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /**
- * Skills as broad capabilities, one card per category (Business, Technology),
+ * Skills as broad capabilities, one card per category (Business, Farming, Programming),
  * rather than a wall of tool logos. Edited at /admin/site/skills; the icon field
  * is ignored here.
  */
@@ -23,7 +23,8 @@ export function Skills({ skills }: { skills: Skill[] }) {
                     {categories.map((cat, n) => (
                         <motion.div
                             key={cat}
-                            className="rounded-3xl border border-border bg-card p-7 md:p-9"
+                            // A last card left alone on its row runs the full width
+                            className="rounded-3xl border border-border bg-card p-7 md:p-9 md:last:odd:col-span-2"
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true, margin: "-60px" }}

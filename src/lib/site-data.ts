@@ -112,24 +112,24 @@ export type ResolvedSiteData = Omit<SiteData, "heroImageId" | "aboutImageId" | "
  * survives even before anything is uploaded.
  */
 export const DEFAULT_HERO_IMAGE = staticImage(
-    PORTRAIT.url,
-    "Afif Zilani (Kazi Afif Zilani) — entrepreneur, General Manager of ZeroD Farms and Co-Founder of ZeroD, Naogaon, Bangladesh"
+    PORTRAIT.path,
+    "Portrait of Afif Zilani, businessman and General Manager of ZeroD Farms, in a dark suit"
 );
 export const DEFAULT_ABOUT_IMAGE = staticImage(
-    ABOUT_PORTRAIT.url,
-    "Kazi Afif Zilani (AFIF ZILANI) — business owner and programmer from Naogaon, Bangladesh"
+    ABOUT_PORTRAIT.path,
+    "Kazi Afif Zilani, businessman and poultry farmer from Naogaon, Bangladesh, sitting at a restaurant table"
 );
 
 export const DEFAULT_SITE_DATA: SiteData = {
     name: "AFIF ZILANI",
     // The hero rotates through these: split on " · ".
-    title: "Entrepreneur · General Manager, ZeroD Farms · Programmer · Co-Founder, ZeroD Umb",
+    title: "Businessman · Poultry Farmer · Co-Founder, ZeroD · Programmer",
     tagline:
-        "I run a poultry farm, build software for Bangladeshi businesses, and grow ZeroD, the group that holds them both. Based in Naogaon, Bangladesh.",
+        "I run a poultry farm in Naogaon, Bangladesh, and build the ZeroD group around it. I also write code.",
     bio: [
-        "I build businesses in Naogaon, and the software that runs them.",
+        "I'm a businessman and a poultry farmer from Naogaon.",
         "As General Manager of ZeroD Farms I run a family poultry operation in Mahadebpur: five sheds, a 10,000-bird capacity, and every batch tracked from chick to sale.",
-        "I'm also a programmer. Through ZeroD Agency I design and build websites and web apps for local businesses, from the database to the last pixel.",
+        "I co-founded ZeroD, the group that also holds ZeroD Agency, a web agency for local businesses. I write code too, including software the farm runs on.",
     ],
     // Empty means "no stored selection", which resolves to the repo portraits above.
     heroImageId: "",
@@ -197,7 +197,7 @@ export const DEFAULT_SITE_DATA: SiteData = {
             role: "Co-Founder",
             period: "Mar 2023 — Present",
             description:
-                "The umbrella that holds the ZeroD companies. I set its direction, brand, and shared infrastructure, and decide where the group goes next: software, agriculture, and social-impact work.",
+                "The umbrella that holds the ZeroD companies. I set its direction, brand, and shared infrastructure, and decide where the group goes next: agriculture, software, and social-impact work.",
             url: "https://zerod.bd",
         },
         {
@@ -212,10 +212,10 @@ export const DEFAULT_SITE_DATA: SiteData = {
         {
             id: "3",
             company: "ZeroD Agency",
-            role: "Co-Founder & Lead Developer",
+            role: "Co-Founder",
             period: "Mar 2026 — Present",
             description:
-                "Websites and web apps for Bangladeshi businesses, delivered in about a week. I lead the engineering: Next.js, Go, PostgreSQL, and Redis, from architecture to deployment.",
+                "Websites and web apps for Bangladeshi businesses, delivered in about a week.",
             url: "https://agency.zerod.bd",
         },
     ],
@@ -223,20 +223,25 @@ export const DEFAULT_SITE_DATA: SiteData = {
         { key: "ventures", value: "3", label: "companies" },
         { key: "farming", value: "2022", label: "farming since" },
         { key: "experience", value: "5+", label: "years building" },
-        { key: "delivery", value: "7", label: "day site delivery" },
+        { key: "capacity", value: "10,000", label: "bird capacity" },
     ],
-    // Broad capabilities, not a tool list: the homepage shows these as two cards.
+    // Broad capabilities, not a tool list: one homepage card per category, and
+    // programming is deliberately a single line after business and farming.
     skills: [
         { id: "s1", name: "Business leadership", category: "Business", icon: "" },
-        { id: "s2", name: "Operations management", category: "Business", icon: "" },
-        { id: "s3", name: "Strategy and planning", category: "Business", icon: "" },
-        { id: "s4", name: "Team building", category: "Business", icon: "" },
-        { id: "s5", name: "Sales and partnerships", category: "Business", icon: "" },
-        { id: "s6", name: "Full-stack web development", category: "Technology", icon: "" },
-        { id: "s7", name: "Software architecture", category: "Technology", icon: "" },
-        { id: "s8", name: "Databases and backend systems", category: "Technology", icon: "" },
-        { id: "s9", name: "Cloud and deployment", category: "Technology", icon: "" },
-        { id: "s10", name: "Product and UX design", category: "Technology", icon: "" },
+        { id: "s2", name: "Strategy and planning", category: "Business", icon: "" },
+        { id: "s3", name: "Team building", category: "Business", icon: "" },
+        { id: "s4", name: "Sales and partnerships", category: "Business", icon: "" },
+        { id: "s5", name: "Poultry farming", category: "Farming", icon: "" },
+        { id: "s6", name: "Batch tracking, chick to sale", category: "Farming", icon: "" },
+        { id: "s7", name: "Feed and supply", category: "Farming", icon: "" },
+        { id: "s8", name: "Farm operations", category: "Farming", icon: "" },
+        {
+            id: "s9",
+            name: "Software for the farm and the group",
+            category: "Programming",
+            icon: "",
+        },
     ],
     projects: [
         {

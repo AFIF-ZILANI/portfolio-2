@@ -1,24 +1,38 @@
 import type { Metadata } from "next";
 import { getPublishedPosts } from "@/lib/blog";
 import { BlogIndex } from "@/components/blog/blog-index";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SOCIAL_CARD } from "@/lib/site";
 
 // Short window so scheduled posts appear without a deploy.
 export const revalidate = 60;
 
-export const metadata: Metadata = {
-    title: "Blog",
-    description:
-        "Writing by Afif Zilani on running a business, poultry farming, web development, and building software.",
-    alternates: { canonical: "/blogs" },
-    openGraph: {
-        type: "website",
-        url: `${SITE_URL}/blogs`,
-        title: "Blog | Afif Zilani",
-        description:
-            "Writing by Afif Zilani on running a business, poultry farming, web development, and building software.",
-    },
-};
+const TITLE = "Journal: notes on farming and business";
+const DESCRIPTION =
+    "Afif Zilani writes about poultry farming, running a business in Naogaon, Bangladesh, and the software behind both.";
+
+export async function generateMetadata(): Promise<Metadata> {
+    const posts = await getPublishedPosts();
+    return {
+        title: TITLE,
+        description: DESCRIPTION,
+        alternates: { canonical: "/blogs" },
+        // Nothing to read yet, nothing to index. Lifts itself with the first post.
+        ...(posts.length === 0 ? { robots: { index: false, follow: true } } : {}),
+        openGraph: {
+            type: "website",
+            url: `${SITE_URL}/blogs`,
+            title: TITLE,
+            description: DESCRIPTION,
+            images: [SOCIAL_CARD],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: TITLE,
+            description: DESCRIPTION,
+            images: [SOCIAL_CARD],
+        },
+    };
+}
 
 export default async function BlogsPage() {
     const posts = await getPublishedPosts();

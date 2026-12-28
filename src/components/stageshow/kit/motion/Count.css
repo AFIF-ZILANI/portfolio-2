@@ -56,6 +56,10 @@
     text-align: left; /* a digit sits on its cell's left like set type; centered, a leading 1 drifts off the column */
   }
 
+  .ss-count__strip > span::before {
+    content: attr(data-n);
+  }
+
   .ss-count[data-snap] .ss-count__strip {
     transition: none;
   }

@@ -9,6 +9,9 @@ const EASE = [0.22, 1, 0.36, 1] as const;
  * Counts the leading number of a stat ("10k", "5+", "10,000") up from zero the first
  * time it is seen, keeping whatever follows the digits. Non-numeric values render
  * as they are.
+ *
+ * The first render is the real figure, so the server HTML never says "0" to a
+ * crawler or a reader without JavaScript; the count starts once it is in view.
  */
 export function CountUp({ value }: { value: string }) {
     const ref = useRef<HTMLSpanElement>(null);
@@ -19,7 +22,7 @@ export function CountUp({ value }: { value: string }) {
     const target = m ? Number(m[1].replace(/,/g, "")) : 0;
     // A year ("2022") is a date, not a quantity: counting it up from zero reads wrong
     const isYear = !grouped && /^(19|20)\d\d$/.test(m?.[1] ?? "");
-    const [n, setN] = useState(m && !reduce && !isYear ? 0 : target);
+    const [n, setN] = useState(target);
 
     useEffect(() => {
         if (!m || !seen || reduce || isYear) return;

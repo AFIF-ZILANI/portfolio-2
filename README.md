@@ -1,6 +1,6 @@
 # Afif Zilani
 
-Personal site of Afif Zilani: entrepreneur, General Manager of ZeroD Farms, programmer, and Co-Founder of ZeroD Umb. It covers his ventures, a journal and events, with an admin dashboard for editing all of it.
+Personal site of Afif Zilani: businessman and poultry farmer, General Manager of ZeroD Farms and Co-Founder of ZeroD, who also writes code. It covers his ventures, a journal and events, with an admin dashboard for editing all of it.
 
 [![Live](https://img.shields.io/badge/Live-afifzilani.com-14213D?style=flat-square)](https://afifzilani.com)
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)](https://nextjs.org)
@@ -23,7 +23,7 @@ The ZeroD group's sites: [zerod.bd](https://zerod.bd) · [farms.zerod.bd](https:
 
 **Almost all content lives in Postgres, not in code.** The homepage text, roles, ventures, stats, skills, social links and photos are edited at `/admin/site/*`. The values in `src/lib/site-data.ts` are only fallbacks for an empty database. Posts and events are edited at `/admin/blogs` and `/admin/events`. Pin an event there to feature it on the homepage.
 
-Images are uploaded to Cloudinary through `/admin/media` and referenced by id. The portraits used for metadata and schema are set in `src/lib/site.ts`.
+Images are uploaded to Cloudinary through `/admin/media` and referenced by id. The two portraits live in `public/` under descriptive names and are set in `src/lib/site.ts`; the page, schema, sitemap and social tags all use that one address.
 
 ---
 
