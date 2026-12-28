@@ -48,17 +48,14 @@ export async function POST(request: NextRequest) {
         await transporter.sendMail({
             from: `${name} <${email}>`,
             to,
-            subject: `[afif.dev] New message from ${name}`,
+            replyTo: { name, address: email },
+            subject: `[afifzilani.com] New message from ${name}`,
             text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
             html: `
-        <div style="font-family:monospace;background:#0d0d0d;color:#e2e8f0;padding:24px;border-radius:4px;max-width:600px">
-          <div style="color:#4ade80;font-size:14px;margin-bottom:16px">afif@dev:contact$ cat message.txt</div>
-          <table style="width:100%;border-collapse:collapse;font-size:13px">
-            <tr><td style="color:#94a3b8;padding:4px 12px 4px 0;width:80px">name</td><td style="color:#e2e8f0">${safeName}</td></tr>
-            <tr><td style="color:#94a3b8;padding:4px 12px 4px 0">email</td><td><a href="mailto:${safeEmail}" style="color:#4ade80">${safeEmail}</a></td></tr>
-            <tr><td style="color:#94a3b8;padding:4px 12px 4px 0;vertical-align:top">message</td><td style="color:#e2e8f0;white-space:pre-wrap">${safeMessage}</td></tr>
-          </table>
-          <div style="margin-top:24px;font-size:11px;color:#475569">Sent via afif.dev contact terminal</div>
+        <div style="font-family:sans-serif;font-size:15px;line-height:1.6;color:#18181b;max-width:600px">
+          <p style="margin:0"><strong>${safeName}</strong><br><a href="mailto:${safeEmail}">${safeEmail}</a></p>
+          <p style="margin:20px 0;white-space:pre-wrap">${safeMessage}</p>
+          <p style="margin:0;font-size:12px;color:#71717a">Sent from the contact form on afifzilani.com</p>
         </div>
       `,
         });
