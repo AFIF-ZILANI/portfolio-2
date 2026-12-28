@@ -130,7 +130,8 @@ export function Count({ value, format = (n) => Math.round(n).toLocaleString('en-
               className="ss-count__strip"
               style={{ transform: `translateY(${-at}em)`, transitionDuration: `${duration}ms`, transitionDelay: `${column * stagger}ms` }}
             >
-              {STRIP.map((n, k) => <span key={k}>{n}</span>)}
+              {/* Drawn by CSS from data-n, so 30 digits a column never read as page text */}
+              {STRIP.map((n, k) => <span key={k} data-n={n} />)}
             </span>
           </span>
         )

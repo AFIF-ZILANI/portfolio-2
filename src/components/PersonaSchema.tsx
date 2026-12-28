@@ -1,4 +1,5 @@
-import { PORTRAIT, SITE_URL } from "@/lib/site";
+import { PORTRAIT, SITE_DESCRIPTION, SITE_TITLE, SITE_URL, abs } from "@/lib/site";
+
 export default function PersonSchema() {
     const person = {
         "@context": "https://schema.org",
@@ -16,20 +17,25 @@ export default function PersonSchema() {
         familyName: "Zilani",
         additionalName: "Kazi",
         url: SITE_URL,
-        email: "afifzilani4566@gmail.com",
         image: {
             "@type": "ImageObject",
             "@id": `${SITE_URL}/#image`,
-            url: PORTRAIT.url,
-            contentUrl: PORTRAIT.url,
-            caption: "Afif Zilani — Entrepreneur, General Manager of ZeroD Farms and Co-Founder of ZeroD",
-            description: "Portrait of Kazi Afif Zilani, business owner and programmer from Naogaon, Bangladesh",
+            url: abs(PORTRAIT.path),
+            contentUrl: abs(PORTRAIT.path),
+            caption: "Afif Zilani, General Manager of ZeroD Farms and Co-Founder of ZeroD",
+            description: "Portrait of Kazi Afif Zilani, businessman and poultry farmer from Naogaon, Bangladesh",
             width: PORTRAIT.width,
             height: PORTRAIT.height,
         },
-        jobTitle: ["Entrepreneur", "General Manager, ZeroD Farms", "Co-Founder, ZeroD Umb", "Programmer"],
+        jobTitle: [
+            "Businessman",
+            "Poultry Farmer",
+            "General Manager, ZeroD Farms",
+            "Co-Founder, ZeroD Umb",
+            "Programmer",
+        ],
         description:
-            "Kazi Afif Zilani, known as Afif Zilani, is a business owner from Naogaon, Bangladesh: General Manager of ZeroD Farms, Co-Founder of ZeroD Umb and ZeroD Agency, and a programmer who builds web systems for local businesses.",
+            "Kazi Afif Zilani, known as Afif Zilani, is a businessman and poultry farmer from Naogaon, Bangladesh. He is General Manager of ZeroD Farms and Co-Founder of ZeroD Umb and ZeroD Agency, and he also programs.",
         nationality: {
             "@type": "Country",
             name: "Bangladesh",
@@ -46,7 +52,8 @@ export default function PersonSchema() {
                 "@id": "https://zerod.bd/#organization",
                 name: "ZeroD Umb",
                 url: "https://zerod.bd",
-                description: "The ZeroD group: a multi-sector technology and entrepreneurship ecosystem co-founded by Afif Zilani.",
+                description: "The ZeroD group, which holds ZeroD Farms and ZeroD Agency.",
+                founder: { "@id": `${SITE_URL}/#person` },
             },
             {
                 "@type": "Organization",
@@ -62,24 +69,20 @@ export default function PersonSchema() {
                 name: "ZeroD Agency",
                 url: "https://agency.zerod.bd",
                 description: "A web design and development agency for Bangladeshi businesses, based in Naogaon.",
+                founder: { "@id": `${SITE_URL}/#person` },
                 parentOrganization: { "@id": "https://zerod.bd/#organization" },
             },
         ],
         knowsAbout: [
-            "Full-Stack Web Development",
-            "React",
-            "Next.js",
-            "TypeScript",
-            "Node.js",
-            "Golang",
-            "PostgreSQL",
-            "Redis",
-            "Docker",
-            "Kubernetes",
-            "Software Architecture",
+            "Poultry Farming",
+            "Poultry Farm Management",
+            "Agriculture in Bangladesh",
+            "Agribusiness",
+            "Livestock Feed and Supply",
+            "Business Management",
             "Entrepreneurship",
-            "Sustainable Farming Technology",
-            "Artificial Intelligence",
+            "Sales",
+            "Computer Programming",
         ],
         sameAs: [
             "https://github.com/AFIF-ZILANI",
@@ -105,7 +108,7 @@ export default function PersonSchema() {
         name: "Afif Zilani",
         alternateName: ["AFIF ZILANI", "Kazi Afif Zilani Portfolio"],
         url: SITE_URL,
-        description: "Official website of Afif Zilani (Kazi Afif Zilani) — entrepreneur, General Manager of ZeroD Farms, Co-Founder of ZeroD, and programmer, based in Naogaon, Bangladesh.",
+        description: SITE_DESCRIPTION,
         author: { "@id": `${SITE_URL}/#person` },
     };
 
@@ -135,13 +138,12 @@ export function ProfilePageSchema() {
         "@type": "ProfilePage",
         "@id": `${SITE_URL}/#webpage`,
         url: SITE_URL,
-        name: "Afif Zilani — Entrepreneur, General Manager of ZeroD Farms & Programmer",
+        name: SITE_TITLE,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         // Google requires mainEntity (not about) for the ProfilePage rich result.
         mainEntity: { "@id": `${SITE_URL}/#person` },
         primaryImageOfPage: { "@id": `${SITE_URL}/#image` },
-        description:
-            "Official profile page of Kazi Afif Zilani (AFIF ZILANI): entrepreneur, General Manager of ZeroD Farms, Co-Founder of ZeroD Umb, and programmer, from Naogaon, Bangladesh.",
+        description: SITE_DESCRIPTION,
         breadcrumb: {
             "@type": "BreadcrumbList",
             itemListElement: [

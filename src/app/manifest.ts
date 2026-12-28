@@ -1,21 +1,20 @@
 import type { MetadataRoute } from "next";
-import { PORTRAIT_SQUARE } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 
 export default function manifest(): MetadataRoute.Manifest {
     return {
-        name: "Afif Zilani — Entrepreneur & Co-Founder of ZeroD",
+        name: SITE_TITLE,
         short_name: "Afif Zilani",
-        description:
-            "Kazi Afif Zilani (AFIF ZILANI) — entrepreneur, General Manager of ZeroD Farms, programmer, and co-founder of ZeroD, based in Naogaon, Bangladesh.",
+        description: SITE_DESCRIPTION,
         start_url: "/",
         display: "standalone",
-        background_color: "#09090b",
-        theme_color: "#22c55e",
+        background_color: "#F7F6F3",
+        theme_color: "#14213D",
         icons: [
             {
-                src: PORTRAIT_SQUARE,
+                src: "/icon-512.png",
                 sizes: "512x512",
-                type: "image/webp",
+                type: "image/png",
                 purpose: "any",
             },
         ],

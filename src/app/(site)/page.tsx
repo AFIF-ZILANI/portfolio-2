@@ -26,7 +26,7 @@ export default async function Home() {
     return (
         <main className="flex flex-col">
             <ScrollToHash />
-            <Hero data={data} />
+            <Hero data={data} hasPosts={posts.length > 0} />
             <Ventures experiences={data.experiences} />
             <About data={data} />
             <Skills skills={data.skills} />

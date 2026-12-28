@@ -28,7 +28,15 @@ const VENTURES = [
     },
 ];
 
-export function Hero({ data }: { data: ResolvedSiteData }) {
+/**
+ * Entrances for the name, text and buttons are CSS, not framer: framer
+ * writes its hidden start into the server HTML, so nothing showed until the
+ * JavaScript had loaded. The portrait has no entrance, since it is the largest paint.
+ */
+const RISE =
+    "animate-in fade-in slide-in-from-bottom-4 fill-mode-both duration-700 ease-out motion-reduce:animate-none";
+
+export function Hero({ data, hasPosts }: { data: ResolvedSiteData; hasPosts: boolean }) {
     const reduce = useReducedMotion();
     const roles = data.title
         .split("·")
@@ -66,11 +74,8 @@ export function Hero({ data }: { data: ResolvedSiteData }) {
             <div className="container mx-auto px-6 max-w-6xl">
                 <div className="grid lg:grid-cols-[1.25fr_1fr] gap-16 lg:gap-10 items-center">
                     <div>
-                        <motion.p
-                            className="inline-flex items-center gap-2 rounded-full border border-border bg-background/70 backdrop-blur px-3 py-1.5 text-xs text-muted-foreground"
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, ease: EASE }}
+                        <p
+                            className={`${RISE} inline-flex items-center gap-2 rounded-full border border-border bg-background/70 backdrop-blur px-3 py-1.5 text-xs text-muted-foreground`}
                         >
                             <span className="relative flex h-2 w-2">
                                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-60" />
@@ -78,11 +83,11 @@ export function Hero({ data }: { data: ResolvedSiteData }) {
                             </span>
                             <MapPin size={12} className="-ml-0.5" />
                             Naogaon, Bangladesh
-                        </motion.p>
+                        </p>
 
                         <h1 className="mt-7 font-extrabold text-[clamp(3.75rem,14vw,6.5rem)] leading-[0.95] tracking-[-0.05em] text-foreground">
                             <span className="sr-only">
-                                {data.name} — {roles.join(", ")}
+                                {[first, ...rest].join(" ")} — {roles.slice(0, 2).join(" & ")}
                             </span>
                             <span aria-hidden>
                                 <Word text={first} delay={0.1} />{" "}
@@ -100,12 +105,9 @@ export function Hero({ data }: { data: ResolvedSiteData }) {
                         </h1>
 
                         {/* The roles roll through one line, each one leaving upward */}
-                        <motion.div
+                        <div
                             aria-hidden
-                            className="mt-8 flex items-center gap-2 text-xl md:text-2xl leading-[1.4]"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.8, duration: 0.6 }}
+                            className={`${RISE} delay-200 mt-8 flex items-center gap-2 text-xl md:text-2xl leading-[1.4]`}
                         >
                             <span className="text-muted-foreground shrink-0">I&apos;m</span>
                             {/* The article rolls with its role, so it never changes under the old one */}
@@ -126,23 +128,15 @@ export function Hero({ data }: { data: ResolvedSiteData }) {
                                     </motion.span>
                                 </AnimatePresence>
                             </span>
-                        </motion.div>
+                        </div>
 
-                        <motion.p
-                            className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
-                            initial={{ opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.9, duration: 0.7, ease: EASE }}
+                        <p
+                            className={`${RISE} delay-300 mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground`}
                         >
                             {data.tagline}
-                        </motion.p>
+                        </p>
 
-                        <motion.div
-                            className="mt-10 flex flex-wrap gap-3"
-                            initial={{ opacity: 0, y: 16 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 1.05, duration: 0.7, ease: EASE }}
-                        >
+                        <div className={`${RISE} delay-500 mt-10 flex flex-wrap gap-3`}>
                             <a
                                 href="#ventures"
                                 className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:brightness-125"
@@ -155,21 +149,16 @@ export function Hero({ data }: { data: ResolvedSiteData }) {
                                 />
                             </a>
                             <Link
-                                href="/blogs"
+                                href={hasPosts ? "/blogs" : "/#contact"}
                                 className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-semibold transition-colors hover:border-foreground"
                             >
-                                Read the journal
+                                {hasPosts ? "Read the journal" : "Get in touch"}
                             </Link>
-                        </motion.div>
+                        </div>
                     </div>
 
                     {/* Portrait, with the three ventures floating around it as live links */}
-                    <motion.div
-                        className="relative mx-auto w-68 md:w-88"
-                        initial={{ opacity: 0, scale: 0.94, y: 20 }}
-                        animate={{ opacity: 1, scale: 1, y: 0 }}
-                        transition={{ delay: 0.3, duration: 1, ease: EASE }}
-                    >
+                    <div className="relative mx-auto w-68 md:w-88">
                         {/* Offset outline behind the photo: depth without a shadow blob */}
                         <div
                             aria-hidden
@@ -178,9 +167,13 @@ export function Hero({ data }: { data: ResolvedSiteData }) {
                         <div className="relative aspect-4/5 overflow-hidden rounded-4xl border border-border bg-card shadow-[0_30px_70px_-24px_rgb(20_33_61/0.32)]">
                             <Image
                                 src={data.heroImage.url}
+                                // The plain address, so image search indexes that
+                                // and not a /_next/image one
+                                overrideSrc={data.heroImage.url}
                                 alt={data.heroImage.alt}
                                 fill
                                 priority
+                                fetchPriority="high"
                                 sizes="(max-width: 768px) 272px, 352px"
                                 className="object-cover object-top"
                                 data-testid="img-profile-hero"
@@ -193,7 +186,7 @@ export function Hero({ data }: { data: ResolvedSiteData }) {
                                         {[first, ...rest].join(" ")}
                                     </span>
                                     <span className="block text-xs text-white/70">
-                                        Founder, ZeroD
+                                        Co-Founder, ZeroD
                                     </span>
                                 </span>
                                 <span className="flex items-center gap-1.5 text-[11px] text-white/80">
@@ -231,12 +224,11 @@ export function Hero({ data }: { data: ResolvedSiteData }) {
                                 />
                             </motion.a>
                         ))}
-                    </motion.div>
+                    </div>
                 </div>
             </div>
 
-            {/* Stats strip: an open ruled row, no boxes. Each column's gold segment
-                draws across its top rule in turn as the figures count up. */}
+            {/* Stats strip: an open ruled row, no boxes, a gold segment on each top rule */}
             {data.stats.length > 0 && (
                 <div className="container mx-auto px-6 max-w-6xl mt-20">
                     <dl className="grid grid-cols-2 border-t border-border md:grid-cols-4">
@@ -245,41 +237,21 @@ export function Hero({ data }: { data: ResolvedSiteData }) {
                             // columns, after every column but the first at md
                             <div
                                 key={st.key}
-                                className={`${n % 2 === 1 ? "border-l border-border" : ""} ${
-                                    n === 2 ? "md:border-l md:border-border" : ""
+                                // dt first in a dl; flex-col-reverse puts the figure on top.
+                                // The gold segment is a pseudo-element because a dl's
+                                // groups may hold only dt and dd.
+                                className={`relative flex flex-col-reverse justify-end gap-1 pt-6 pb-2 before:absolute before:top-[-1px] before:h-0.5 before:w-12 before:bg-gold ${
+                                    n % 2 === 1
+                                        ? "border-l border-border pl-6 before:left-6"
+                                        : n === 2
+                                          ? "before:left-0 md:border-l md:border-border md:pl-6 md:before:left-6"
+                                          : "before:left-0"
                                 } ${n >= 2 ? "max-md:mt-6 max-md:border-t max-md:border-border" : ""}`}
                             >
-                                {/* dt first in a dl; flex-col-reverse puts the figure on top */}
-                                <motion.div
-                                    className={`relative flex flex-col-reverse gap-1 pt-6 pb-2 ${
-                                        n % 2 === 1 ? "pl-6" : n === 2 ? "md:pl-6" : ""
-                                    }`}
-                                    initial={{ opacity: 0, y: 12 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 1.2 + n * 0.1, duration: 0.6, ease: EASE }}
-                                >
-                                    <motion.span
-                                        aria-hidden
-                                        className={`absolute top-[-1px] h-0.5 w-12 origin-left bg-gold ${
-                                            n % 2 === 1
-                                                ? "left-6"
-                                                : n === 2
-                                                  ? "left-0 md:left-6"
-                                                  : "left-0"
-                                        }`}
-                                        initial={{ scaleX: 0 }}
-                                        animate={{ scaleX: 1 }}
-                                        transition={{
-                                            delay: 1.5 + n * 0.15,
-                                            duration: 0.6,
-                                            ease: EASE,
-                                        }}
-                                    />
-                                    <dt className="text-sm text-muted-foreground">{st.label}</dt>
-                                    <dd className="whitespace-nowrap text-4xl font-extrabold tracking-[-0.045em] text-foreground md:text-5xl">
-                                        <CountUp value={st.value} />
-                                    </dd>
-                                </motion.div>
+                                <dt className="text-sm text-muted-foreground">{st.label}</dt>
+                                <dd className="whitespace-nowrap text-4xl font-extrabold tracking-[-0.045em] text-foreground md:text-5xl">
+                                    <CountUp value={st.value} />
+                                </dd>
                             </div>
                         ))}
                     </dl>
@@ -293,14 +265,12 @@ export function Hero({ data }: { data: ResolvedSiteData }) {
 function Word({ text, delay }: { text: string; delay: number }) {
     return (
         <span className="inline-block overflow-hidden pb-[0.1em] align-top">
-            <motion.span
-                className="inline-block"
-                initial={{ y: "105%" }}
-                animate={{ y: 0 }}
-                transition={{ delay, duration: 0.8, ease: EASE }}
+            <span
+                className="inline-block animate-in slide-in-from-bottom-full fill-mode-both duration-700 ease-out motion-reduce:animate-none"
+                style={{ animationDelay: `${delay}s` }}
             >
                 {text}
-            </motion.span>
+            </span>
         </span>
     );
 }

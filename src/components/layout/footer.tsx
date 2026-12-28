@@ -19,7 +19,15 @@ const VENTURES = [
  */
 const FOOTER_ICONS: SocialIcon[] = ["github", "linkedin", "twitter", "email"];
 
-export function Footer({ name, socialLinks }: { name: string; socialLinks: SocialLink[] }) {
+export function Footer({
+    name,
+    socialLinks,
+    pages,
+}: {
+    name: string;
+    socialLinks: SocialLink[];
+    pages: { href: string; label: string }[];
+}) {
     const links = FOOTER_ICONS.map((icon) => socialLinks.find((l) => l.icon === icon)).filter(
         (l): l is SocialLink => Boolean(l?.href)
     );
@@ -29,8 +37,8 @@ export function Footer({ name, socialLinks }: { name: string; socialLinks: Socia
             <div className="container mx-auto max-w-6xl px-6 pt-16 md:pt-20">
                 <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
                     <p className="col-span-2 max-w-xs text-lg font-semibold md:col-span-1 leading-snug tracking-[-0.01em] text-foreground">
-                        Entrepreneur, General Manager of ZeroD Farms, programmer, and Co-Founder of
-                        ZeroD Umb.
+                        Businessman and poultry farmer. General Manager of ZeroD Farms and
+                        Co-Founder of ZeroD.
                         <span className="mt-2 block text-sm font-normal text-muted-foreground">
                             Naogaon, Bangladesh
                         </span>
@@ -46,16 +54,13 @@ export function Footer({ name, socialLinks }: { name: string; socialLinks: Socia
                         ))}
                     </FooterColumn>
                     <FooterColumn title="Site">
-                        <li>
-                            <Link href="/blogs" className={LINK}>
-                                Journal
-                            </Link>
-                        </li>
-                        <li>
-                            <Link href="/events" className={LINK}>
-                                Events
-                            </Link>
-                        </li>
+                        {pages.map((p) => (
+                            <li key={p.href}>
+                                <Link href={p.href} className={LINK}>
+                                    {p.label}
+                                </Link>
+                            </li>
+                        ))}
                         <li>
                             <Link href="/#contact" className={LINK}>
                                 Contact

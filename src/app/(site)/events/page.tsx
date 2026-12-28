@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getPublishedEvents } from "@/lib/events";
 import { EventsArchive } from "@/components/events/events-archive";
-import { SITE_URL, abs } from "@/lib/site";
+import { SITE_URL, SOCIAL_CARD, abs } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -9,17 +9,29 @@ const TITLE = "Events — talks, meetups and workshops I've been to";
 const DESCRIPTION =
     "First-hand write-ups of the events, meetups and workshops Afif Zilani has attended, with photos and what came out of each one.";
 
-export const metadata: Metadata = {
-    title: TITLE,
-    description: DESCRIPTION,
-    alternates: { canonical: "/events" },
-    openGraph: {
-        type: "website",
-        url: abs("/events"),
+export async function generateMetadata(): Promise<Metadata> {
+    const events = await getPublishedEvents(1);
+    return {
         title: TITLE,
         description: DESCRIPTION,
-    },
-};
+        alternates: { canonical: "/events" },
+        // Nothing to read yet, nothing to index. Lifts itself with the first write-up.
+        ...(events.length === 0 ? { robots: { index: false, follow: true } } : {}),
+        openGraph: {
+            type: "website",
+            url: abs("/events"),
+            title: TITLE,
+            description: DESCRIPTION,
+            images: [SOCIAL_CARD],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: TITLE,
+            description: DESCRIPTION,
+            images: [SOCIAL_CARD],
+        },
+    };
+}
 
 export default async function EventsPage() {
     const events = await getPublishedEvents();

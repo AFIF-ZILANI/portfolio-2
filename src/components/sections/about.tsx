@@ -78,6 +78,7 @@ export function About({ data }: { data: ResolvedSiteData }) {
                         <div className="relative aspect-4/5 overflow-hidden rounded-3xl border border-border bg-card">
                             <Image
                                 src={data.aboutImage.url}
+                                overrideSrc={data.aboutImage.url}
                                 alt={data.aboutImage.alt}
                                 fill
                                 sizes="(max-width: 768px) 100vw, 360px"

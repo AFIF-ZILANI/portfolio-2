@@ -19,18 +19,29 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://afifzilani
 export const abs = (path: string) => `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 
 /**
- * The portrait, hosted on Cloudinary (uploaded through /admin/media), not /public.
- * The hero renders whatever is selected at /admin/site/profile; this is the
- * fallback for that, and the fixed image for metadata, schema, sitemap and icon,
- * which don't read the database.
+ * The portraits, served from this domain under a name that says who they show.
+ *
+ * One address per photo, used by the page, schema, sitemap and social tags alike:
+ * image search ranks a URL, so the same photo under several splits its signals.
+ * A portrait picked at /admin/site/profile replaces it on the page only.
  */
-const PORTRAIT_PATH = "v1794125968/joehmler3jqra7elnyon.webp";
-const CLOUDINARY = "https://res.cloudinary.com/dqsgrsfq8/image/upload";
-export const PORTRAIT = { url: `${CLOUDINARY}/${PORTRAIT_PATH}`, width: 1122, height: 1402 };
+export const PORTRAIT = { path: "/afif-zilani.webp", width: 1122, height: 1402 };
 export const ABOUT_PORTRAIT = {
-    url: `${CLOUDINARY}/v1794127134/jpyxcpzyfpbvjx7dyghu.webp`,
+    path: "/afif-zilani-naogaon-bangladesh.webp",
     width: 1254,
     height: 1254,
 };
-/** Square face crop for the app icon. */
-export const PORTRAIT_SQUARE = `${CLOUDINARY}/c_fill,g_face,w_512,h_512/${PORTRAIT_PATH}`;
+
+/** Page title and description, shared by the metadata and the ProfilePage schema. */
+export const SITE_TITLE = "Afif Zilani — Businessman & Poultry Farmer, Naogaon";
+export const SITE_DESCRIPTION =
+    "Afif Zilani (Kazi Afif Zilani) is a businessman and poultry farmer from Naogaon, Bangladesh: General Manager of ZeroD Farms and Co-Founder of ZeroD.";
+
+/** 1200x630 link-preview card. A route that sets its own openGraph must include it. */
+export const SOCIAL_CARD = {
+    url: abs("/og-afif-zilani.jpg"),
+    width: 1200,
+    height: 630,
+    alt: "Afif Zilani, businessman and poultry farmer from Naogaon, Bangladesh",
+    type: "image/jpeg",
+};

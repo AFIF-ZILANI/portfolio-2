@@ -74,7 +74,7 @@ export async function GET() {
   <channel>
     <title>Afif Zilani — Writing &amp; Events</title>
     <link>${SITE_URL}/blogs</link>
-    <description>Writing by Afif Zilani on web development, Next.js, TypeScript, and building software.</description>
+    <description>Writing by Afif Zilani on poultry farming, running a business, and building software.</description>
     <language>en</language>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
 ${items}

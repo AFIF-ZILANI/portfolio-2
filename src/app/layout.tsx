@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Manrope, Space_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
-import { ABOUT_PORTRAIT, PORTRAIT, SITE_URL } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL, SOCIAL_CARD } from "@/lib/site";
 
 // Self-hosted at build time: no fonts.googleapis.com round-trip on first paint,
 // and a size-adjusted fallback so swapping in the real face doesn't shift layout.
@@ -12,22 +12,20 @@ const spaceMono = Space_Mono({
     style: ["normal", "italic"],
     display: "swap",
     variable: "--font-space-mono",
+    // Admin only, so public pages shouldn't spend their first requests on it.
+    preload: false,
 });
 
 // The public site reads in Manrope; Space Mono stays for the admin's terminal look.
 const manrope = Manrope({ subsets: ["latin"], display: "swap", variable: "--font-manrope" });
 
-const TITLE = "Afif Zilani — Entrepreneur, General Manager of ZeroD Farms & Programmer";
-const DESCRIPTION =
-    "Kazi Afif Zilani (AFIF ZILANI) — business owner from Naogaon, Bangladesh. General Manager of ZeroD Farms, Co-Founder of ZeroD Umb and ZeroD Agency, and a programmer.";
-
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
     title: {
-        default: TITLE,
+        default: SITE_TITLE,
         template: "%s | Afif Zilani",
     },
-    description: DESCRIPTION,
+    description: SITE_DESCRIPTION,
     authors: [{ name: "Afif Zilani", url: SITE_URL }],
     creator: "Afif Zilani",
     publisher: "Afif Zilani",
@@ -52,24 +50,9 @@ export const metadata: Metadata = {
         lastName: "Zilani",
         username: "afifzilani",
         url: `${SITE_URL}/`,
-        title: TITLE,
-        description: DESCRIPTION,
-        images: [
-            {
-                url: PORTRAIT.url,
-                width: PORTRAIT.width,
-                height: PORTRAIT.height,
-                alt: "Afif Zilani — Entrepreneur and Co-Founder of ZeroD",
-                type: "image/webp",
-            },
-            {
-                url: ABOUT_PORTRAIT.url,
-                width: ABOUT_PORTRAIT.width,
-                height: ABOUT_PORTRAIT.height,
-                alt: "Kazi Afif Zilani — Entrepreneur and Programmer from Naogaon, Bangladesh",
-                type: "image/webp",
-            },
-        ],
+        title: SITE_TITLE,
+        description: SITE_DESCRIPTION,
+        images: [SOCIAL_CARD],
         locale: "en_US",
         siteName: "Afif Zilani",
     },
@@ -77,14 +60,9 @@ export const metadata: Metadata = {
         card: "summary_large_image",
         site: "@afif_zilani",
         creator: "@afif_zilani",
-        title: TITLE,
-        description: DESCRIPTION,
-        images: [
-            {
-                url: PORTRAIT.url,
-                alt: "Afif Zilani — Entrepreneur and Co-Founder of ZeroD",
-            },
-        ],
+        title: SITE_TITLE,
+        description: SITE_DESCRIPTION,
+        images: [SOCIAL_CARD],
     },
     verification: {
         google: "mf5qC5eIPTRicnBVnF9ENjPhDYSQOBsEeDrv4u6SFT8",
@@ -95,7 +73,7 @@ export const metadata: Metadata = {
         title: "Afif Zilani",
         statusBarStyle: "black-translucent",
     },
-    category: "technology",
+    category: "business",
 };
 
 export default function RootLayout({
@@ -112,7 +90,6 @@ export default function RootLayout({
                 <link rel="me" href="https://bsky.app/profile/afif-zilani.bsky.social" />
                 <link rel="me" href="https://instagram.com/afif.zilani" />
                 <link rel="me" href="https://facebook.com/AFIF.ZILANI00" />
-                <link rel="me" href="mailto:afifzilani4566@gmail.com" />
             </head>
             <body
                 className={`antialiased overflow-x-hidden font-mono selection:bg-primary/30 min-h-screen bg-background text-foreground`}

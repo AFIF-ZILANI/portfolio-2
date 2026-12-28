@@ -2,12 +2,15 @@ import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { publishedWhere } from "@/lib/blog";
 import { publishedEventWhere } from "@/lib/events";
-import { ABOUT_PORTRAIT, PORTRAIT, SITE_URL } from "@/lib/site";
+import { ABOUT_PORTRAIT, PORTRAIT, SITE_URL, abs } from "@/lib/site";
+
+// Saving in admin revalidates this; the window is what lets scheduled entries in.
+export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Same PUBLISHED guards as every public query — drafts and scheduled entries
     // can't leak into the sitemap.
-    const [posts, events] = await Promise.all([
+    const [posts, events, site] = await Promise.all([
         prisma.post.findMany({
             where: { ...publishedWhere(), noindex: false },
             orderBy: { publishedAt: "desc" },
@@ -17,6 +20,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             where: { ...publishedEventWhere(), noindex: false },
             orderBy: { startDate: "desc" },
             select: { slug: true, updatedAt: true, imageIds: true },
+        }),
+        prisma.siteContent.findUnique({
+            where: { id: "singleton" },
+            select: { updatedAt: true },
         }),
     ]);
 
@@ -37,28 +44,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [
         {
             url: SITE_URL,
-            lastModified: new Date(),
-            changeFrequency: "monthly",
-            priority: 1,
-            images: [PORTRAIT.url, ABOUT_PORTRAIT.url],
+            lastModified: site?.updatedAt,
+            images: [abs(PORTRAIT.path), abs(ABOUT_PORTRAIT.path)],
         },
-        {
-            url: `${SITE_URL}/blogs`,
-            lastModified: posts[0]?.updatedAt ?? new Date(),
-            changeFrequency: "weekly",
-            priority: 0.9,
-        },
-        {
-            url: `${SITE_URL}/events`,
-            lastModified: events[0]?.updatedAt ?? new Date(),
-            changeFrequency: "weekly",
-            priority: 0.9,
-        },
+        // An index page with nothing on it is noindex, so it isn't listed either.
+        ...(posts.length > 0
+            ? [{ url: `${SITE_URL}/blogs`, lastModified: posts[0].updatedAt }]
+            : []),
+        ...(events.length > 0
+            ? [{ url: `${SITE_URL}/events`, lastModified: events[0].updatedAt }]
+            : []),
         ...posts.map((p) => ({
             url: `${SITE_URL}/blogs/${p.slug}`,
             lastModified: p.updatedAt,
-            changeFrequency: "monthly" as const,
-            priority: 0.8,
             ...(p.coverImage ? { images: [p.coverImage.url] } : {}),
         })),
         ...events.map((e) => {
@@ -68,8 +66,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             return {
                 url: `${SITE_URL}/events/${e.slug}`,
                 lastModified: e.updatedAt,
-                changeFrequency: "monthly" as const,
-                priority: 0.8,
                 ...(images.length > 0 ? { images } : {}),
             };
         }),

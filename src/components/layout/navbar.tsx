@@ -17,7 +17,7 @@ const SECTIONS = [
     { id: "contact", label: "Contact" },
 ] as const;
 
-export function Navbar() {
+export function Navbar({ pages }: { pages: { href: string; label: string }[] }) {
     const { theme, setTheme } = useTheme();
     const pathname = usePathname();
     const router = useRouter();
@@ -40,9 +40,6 @@ export function Navbar() {
             element.scrollIntoView({ behavior: "smooth" });
         }
     };
-
-    const onBlog = pathname.startsWith("/blogs");
-    const onEvents = pathname.startsWith("/events");
 
     return (
         <nav className="fixed top-0 w-full z-50 bg-background/70 backdrop-blur-xl border-b border-border/60">
@@ -70,26 +67,19 @@ export function Navbar() {
                             {s.label}
                         </button>
                     ))}
-                    <Link
-                        href="/blogs"
-                        className={
-                            onBlog
-                                ? "text-foreground"
-                                : "text-muted-foreground hover:text-foreground transition-colors"
-                        }
-                    >
-                        Journal
-                    </Link>
-                    <Link
-                        href="/events"
-                        className={
-                            onEvents
-                                ? "text-foreground"
-                                : "text-muted-foreground hover:text-foreground transition-colors"
-                        }
-                    >
-                        Events
-                    </Link>
+                    {pages.map((p) => (
+                        <Link
+                            key={p.href}
+                            href={p.href}
+                            className={
+                                pathname.startsWith(p.href)
+                                    ? "text-foreground"
+                                    : "text-muted-foreground hover:text-foreground transition-colors"
+                            }
+                        >
+                            {p.label}
+                        </Link>
+                    ))}
                 </div>
 
                 <div className="flex items-center gap-2 sm:gap-3">
@@ -137,28 +127,20 @@ export function Navbar() {
                                         {s.label}
                                     </button>
                                 ))}
-                                <Link
-                                    href="/blogs"
-                                    onClick={() => setMenuOpen(false)}
-                                    className={`py-3 border-b border-border transition-colors ${
-                                        onBlog
-                                            ? "text-primary"
-                                            : "text-muted-foreground hover:text-primary"
-                                    }`}
-                                >
-                                    Journal
-                                </Link>
-                                <Link
-                                    href="/events"
-                                    onClick={() => setMenuOpen(false)}
-                                    className={`py-3 border-b border-border transition-colors ${
-                                        onEvents
-                                            ? "text-primary"
-                                            : "text-muted-foreground hover:text-primary"
-                                    }`}
-                                >
-                                    Events
-                                </Link>
+                                {pages.map((p) => (
+                                    <Link
+                                        key={p.href}
+                                        href={p.href}
+                                        onClick={() => setMenuOpen(false)}
+                                        className={`py-3 border-b border-border transition-colors ${
+                                            pathname.startsWith(p.href)
+                                                ? "text-primary"
+                                                : "text-muted-foreground hover:text-primary"
+                                        }`}
+                                    >
+                                        {p.label}
+                                    </Link>
+                                ))}
                             </div>
                         </SheetContent>
                     </Sheet>

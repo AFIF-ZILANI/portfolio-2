@@ -261,8 +261,8 @@ export function Contact({ heading }: { heading: string }) {
                     <div className="space-y-8">
                         <p className="text-lg leading-relaxed text-muted-foreground">
                             Orders for the farm, a website for your business, or a conversation
-                            about ZeroD: send a message and I&apos;ll get back to you. I&apos;m a
-                            programmer, so the form is a terminal. Just type.
+                            about ZeroD: send a message and I&apos;ll get back to you. I also write
+                            code, so the form is a terminal. Just type.
                         </p>
                         <ul className="divide-y divide-border border-y border-border">
                             {CONTACT_VENTURES.map((v) => (
